@@ -419,11 +419,12 @@ footer {
   background: var(--dark2); border: 1px solid var(--border);
   padding: 3rem; max-width: 640px; width: 100%;
   /* one accent per dimension, matching the card deck and slides */
-  --d1: #9f8fe8;  /* Method Capability     */
-  --d2: #f07a5a;  /* Leadership Commitment */
-  --d3: #efb827;  /* Structural Alignment  */
-  --d4: #14b8a6;  /* Strategic Clarity     */
-  --d5: #4ade80;  /* Growth Culture        */
+  --d1: #e879c7;  /* Growth Thesis         */
+  --d2: #9f8fe8;  /* Method Capability     */
+  --d3: #f07a5a;  /* Leadership Commitment */
+  --d4: #efb827;  /* Structural Alignment  */
+  --d5: #14b8a6;  /* Strategic Clarity     */
+  --d6: #4ade80;  /* Growth Culture        */
   --accent: var(--cyan);   /* JS swaps this per question */
 }
 .qz-brand { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; font-family: 'Jost', sans-serif; font-weight: 500; }
@@ -1441,7 +1442,7 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
         <div>
           <div class="os-entry-callout-label">Start here</div>
           <h3>Growth Readiness Assessment</h3>
-          <p>Where is your organization on the growth readiness curve? Take this 10-question assessment to find out exactly where you stand — across five dimensions that separate organizations that grow with intention from those that keep starting over.</p>
+          <p>Where is your organization actually stalled? Take this 12-question assessment to find out — across six dimensions covering what you know about your growth, and what you're able to do about it.</p>
         </div>
         <a class="btn-primary" onclick="navigate('quiz')" style="cursor:pointer">Take the assessment &rarr;</a>
       </div>
@@ -1647,16 +1648,17 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
       <!-- ─── SCREEN 1: Intro ─── -->
       <div id="qz-intro">
         <p class="qz-brand">The Von Collaborative</p>
-        <h1 class="qz-intro-title">Most companies don't have a strategy problem. They have a growth readiness problem.</h1>
-        <p class="qz-sub">Take this 10-question assessment to find out exactly where your organization stands — and what's actually holding it back.</p>
-        <p class="qz-sub">Every leadership team believes they're focused on growth. Few know how ready their organization actually is to execute on it. This assessment measures five dimensions that separate companies that grow with intention from those that keep starting over — and gives you a personalized roadmap for what to do next.</p>
-        <p class="qz-meta">Takes about 3 minutes.</p>
+        <h1 class="qz-intro-title">Every company stalls somewhere. You feel it long before you can name it.</h1>
+        <p class="qz-sub">The Growth Readiness Assessment names it — six dimensions, twelve questions, about four minutes.</p>
+        <p class="qz-sub">Every leadership team believes they're focused on growth. Few can say where their organization is actually stalled. This assessment measures six dimensions — what you know about your growth, and what you're able to do about it — and gives you a personalized roadmap for what to do next.</p>
+        <p class="qz-meta">Takes about 4 minutes.</p>
         <div class="qz-pills">
-          <span class="qz-pill" style="color:var(--d1);border-color:var(--d1)">Method Capability</span>
-          <span class="qz-pill" style="color:var(--d2);border-color:var(--d2)">Leadership Commitment</span>
-          <span class="qz-pill" style="color:var(--d3);border-color:var(--d3)">Structural Alignment</span>
-          <span class="qz-pill" style="color:var(--d4);border-color:var(--d4)">Strategic Clarity</span>
-          <span class="qz-pill" style="color:var(--d5);border-color:var(--d5)">Growth Culture</span>
+          <span class="qz-pill" style="color:var(--d1);border-color:var(--d1)">Growth Thesis</span>
+          <span class="qz-pill" style="color:var(--d2);border-color:var(--d2)">Method Capability</span>
+          <span class="qz-pill" style="color:var(--d3);border-color:var(--d3)">Leadership Commitment</span>
+          <span class="qz-pill" style="color:var(--d4);border-color:var(--d4)">Structural Alignment</span>
+          <span class="qz-pill" style="color:var(--d5);border-color:var(--d5)">Strategic Clarity</span>
+          <span class="qz-pill" style="color:var(--d6);border-color:var(--d6)">Growth Culture</span>
         </div>
         <button class="btn-primary" onclick="qzStart()">Start the Assessment &rarr;</button>
       </div>
@@ -2836,7 +2838,30 @@ const QZ_CALENDAR = 'https://calendly.com/thevoncollab';
 
 /* ── QUESTIONS ── */
 const qzQuestions = [
-  /* Dimension 1: Method Capability */
+  /* Dimension 1: Growth Thesis */
+  {
+    category: 'Growth Thesis',
+    text: 'When your leadership team says "growth," are they all optimizing for the same thing?',
+    options: [
+      'We\'ve never separated it out — growth just means "more," and each function reads it differently',
+      'Different leaders clearly mean different things, and it surfaces as friction over priorities',
+      'We agree at a high level, but the trade-offs between margin, volume and new markets aren\'t settled',
+      'We\'ve named a primary growth measure, and most decisions are scored against it',
+      'One measure is explicit, the trade-offs against it are named, and we revisit both annually'
+    ]
+  },
+  {
+    category: 'Growth Thesis',
+    text: 'How was your current growth target arrived at?',
+    options: [
+      'Last year\'s number plus a percentage — nobody could show how it was sized',
+      'Negotiated between finance and the business units until it felt achievable',
+      'Benchmarked against the market or competitors, but not against our own addressable demand',
+      'Built up from a sized estimate of where the demand actually is',
+      'Built from customer evidence, broken into named sources, with a confidence level on each'
+    ]
+  },
+  /* Dimension 2: Method Capability */
   {
     category: 'Method Capability',
     text: 'When your organization faces a significant growth challenge, what\'s the typical first move?',
@@ -2859,7 +2884,7 @@ const qzQuestions = [
       'These capabilities are standard practice — applied enterprise-wide to drive growth decisions'
     ]
   },
-  /* Dimension 2: Leadership Commitment */
+  /* Dimension 3: Leadership Commitment */
   {
     category: 'Leadership Commitment',
     text: 'How would you honestly characterize your leadership team\'s commitment to building future growth capability?',
@@ -2882,7 +2907,7 @@ const qzQuestions = [
       'Testing, learning, and adjusting is built into how we operate — failure is data, not a verdict'
     ]
   },
-  /* Dimension 3: Structural Alignment */
+  /* Dimension 4: Structural Alignment */
   {
     category: 'Structural Alignment',
     text: 'How well does growth-oriented work connect across different parts of your organization?',
@@ -2905,7 +2930,7 @@ const qzQuestions = [
       'Cross-functional collaboration is the default — teams actively seek out diverse perspectives and own the outcome together'
     ]
   },
-  /* Dimension 4: Strategic Clarity */
+  /* Dimension 5: Strategic Clarity */
   {
     category: 'Strategic Clarity',
     text: 'How clearly does your growth strategy connect to where the whole organization is headed?',
@@ -2928,7 +2953,7 @@ const qzQuestions = [
       'The answers would match — we\'ve stated it explicitly, and we revisit it together'
     ]
   },
-  /* Dimension 5: Growth Culture */
+  /* Dimension 6: Growth Culture */
   {
     category: 'Growth Culture',
     text: 'How would you honestly describe the culture when it comes to new ideas and growth initiatives?',
@@ -2956,7 +2981,7 @@ const qzQuestions = [
 /* ── PHASE RESULTS ── */
 const qzPhaseResults = [
   {
-    range: [10, 18],
+    range: [12, 22],
     name: 'Phase 1 of 5 — Reactive',
     title: 'Growth Is Happening To You — Not By You',
     summary: 'Your organization is at the starting point of the growth readiness journey. Right now, growth tends to be reactive — driven by market pressure, leadership urgency, or external events rather than a coherent internal capability. Teams are working in relative isolation, leadership is cautious about new approaches, and there\'s no shared language or process for moving growth initiatives forward with confidence. This isn\'t a failure — it\'s a starting point. And every organization that has built a real growth capability started exactly here. The path forward is more straightforward than it may feel right now.',
@@ -2965,7 +2990,7 @@ const qzPhaseResults = [
     cta: 'Reactive is a starting line, not a verdict. The Diagnostic turns this score into a specific, sequenced list of what to fix first.'
   },
   {
-    range: [19, 26],
+    range: [23, 31],
     name: 'Phase 2 of 5 — Emerging',
     title: 'The Sparks Are There. The System Isn\'t Yet.',
     summary: 'Your organization is in motion. A few leaders are genuinely engaged, some teams are experimenting with new approaches, and there\'s a growing sense that a different way of working could make a real difference. The challenge is that this energy is scattered — it lives in pockets rather than in the way the business actually operates. You\'re past the starting line. The opportunity now is to turn individual momentum into organizational movement.',
@@ -2974,7 +2999,7 @@ const qzPhaseResults = [
     cta: 'Scattered momentum is a structural problem, not an effort problem. The Diagnostic identifies which structure is holding it in place.'
   },
   {
-    range: [27, 34],
+    range: [32, 40],
     name: 'Phase 3 of 5 — Developing',
     title: 'You Have Real Traction. Now You Need to Spread It.',
     summary: 'Growth is genuinely happening in your organization — and it\'s working in places. One or two business units are leading, leadership in key areas is committed, and teams are producing real results with more intentional approaches. The challenge is unevenness. Large parts of the organization haven\'t caught up, strategy and culture aren\'t yet fully coordinated behind the effort, and the work still feels like it belongs to certain teams rather than to the company. This is the most common place mid-market organizations get stuck — and it\'s the most important inflection point to navigate well.',
@@ -2983,7 +3008,7 @@ const qzPhaseResults = [
     cta: 'This is the most common place mid-market companies stall — and the hardest to diagnose from the inside. The Diagnostic locates the specific blocker.'
   },
   {
-    range: [35, 42],
+    range: [41, 49],
     name: 'Phase 4 of 5 — Scaling',
     title: 'You\'re Ahead of Most. Here\'s What the Gap to the Top Looks Like.',
     summary: 'Your organization has built something substantial. Growth is integrated across multiple business units, leaders actively champion it, cross-functional teams are collaborating well, and your strategic direction is driving the work in meaningful ways. You are clearly ahead of the majority of organizations at your stage. The distance between where you are and full enterprise-level growth readiness is real — but it\'s closeable. And closing it creates compounding competitive advantage that becomes increasingly difficult for others to replicate.',
@@ -2992,7 +3017,7 @@ const qzPhaseResults = [
     cta: 'At this level the remaining gaps are specific rather than general. The Diagnostic names them — and what closing each one is worth.'
   },
   {
-    range: [43, 50],
+    range: [50, 60],
     name: 'Phase 5 of 5 — Compounding',
     title: 'You\'ve Built What Most Companies Are Still Trying to Start.',
     summary: 'Your organization has achieved something genuinely rare. Growth is embedded in your culture, your strategy, and your day-to-day operations — not as a project or an initiative, but as a capability. Teams at every level are aligned around where you\'re headed. Leadership drives growth from the top and creates the conditions for it from within. Customers are genuinely at the center of how you make decisions. At this stage, growth compounds. Each initiative builds capability for the next. The organization learns faster than the competition. And the gap between you and the organizations behind you widens over time.',
@@ -3003,12 +3028,12 @@ const qzPhaseResults = [
 ];
 
 /* ── DIMENSION LABELS (match question order above) ── */
-const qzDimLabels = ['Method Capability', 'Leadership Commitment', 'Structural Alignment', 'Strategic Clarity', 'Growth Culture'];
+const qzDimLabels = ['Growth Thesis', 'Method Capability', 'Leadership Commitment', 'Structural Alignment', 'Strategic Clarity', 'Growth Culture'];
 
 /* ── STATE ── */
 const qzCard = () => document.querySelector('#page-quiz .qz-card');
 let qzCurrent = 0;
-let qzAnswers = new Array(10).fill(null);
+let qzAnswers = new Array(12).fill(null);
 
 /* ── FUNCTIONS ── */
 function qzStart() {
@@ -3081,7 +3106,7 @@ async function qzSubmitGate() {
     await fetch(QZ_FORMSPREE, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name, email, result_phase: result.name, result_title: result.title, total_score: total + ' / 50', breakdown })
+      body: JSON.stringify({ name, email, result_phase: result.name, result_title: result.title, total_score: total + ' / 60', breakdown })
     });
   } catch(e) {}
   document.getElementById('qz-gate').style.display = 'none';
@@ -3118,7 +3143,7 @@ function qzShowResults() {
 function qzRestart() {
   qzCard().style.setProperty('--accent', 'var(--cyan)');
   qzCurrent = 0;
-  qzAnswers = new Array(10).fill(null);
+  qzAnswers = new Array(12).fill(null);
   document.getElementById('qz-result').style.display = 'none';
   document.getElementById('qz-intro').style.display  = 'block';
 }
