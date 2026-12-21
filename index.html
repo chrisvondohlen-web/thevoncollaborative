@@ -1442,7 +1442,7 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
         <div>
           <div class="os-entry-callout-label">Start here</div>
           <h3>Growth Readiness Assessment</h3>
-          <p>Where is your organization actually stalled? Take this 12-question assessment to find out — across six dimensions covering what you know about your growth, and what you're able to do about it.</p>
+          <p>Where is your organization actually stalled? Take this 12-question assessment to find out. It covers six dimensions, including what you know about your growth, and what you're able to do about it.</p>
         </div>
         <a class="btn-primary" onclick="navigate('quiz')" style="cursor:pointer">Take the assessment &rarr;</a>
       </div>
@@ -1649,8 +1649,8 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
       <div id="qz-intro">
         <p class="qz-brand">The Von Collaborative</p>
         <h1 class="qz-intro-title">Every company stalls somewhere. You feel it long before you can name it.</h1>
-        <p class="qz-sub">The Growth Readiness Assessment names it — six dimensions, twelve questions, about four minutes.</p>
-        <p class="qz-sub">Every leadership team believes they're focused on growth. Few can say where their organization is actually stalled. This assessment measures six dimensions — what you know about your growth, and what you're able to do about it — and gives you a personalized roadmap for what to do next.</p>
+        <p class="qz-sub">The Growth Readiness Assessment names it. Six dimensions, twelve questions, about four minutes.</p>
+        <p class="qz-sub">Every leadership team believes they're focused on growth. Few can say where their organization is actually stalled. This assessment measures six dimensions: what you know about your growth, and what you're able to do about it. It gives you a personalized roadmap for what to do next.</p>
         <p class="qz-meta">Takes about 4 minutes.</p>
         <div class="qz-pills">
           <span class="qz-pill" style="color:var(--d1);border-color:var(--d1)">Growth Thesis</span>
@@ -1680,7 +1680,7 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
       <div id="qz-gate" style="display:none">
         <p class="qz-brand">The Von Collaborative</p>
         <h2 class="qz-gate-title">Your results are ready.</h2>
-        <p class="qz-sub">Enter your details to see where your organization lands on the Growth Readiness Curve — and get your personalized roadmap for what to do next.</p>
+        <p class="qz-sub">Enter your details to see where your organization lands on the Growth Readiness Curve, and get your personalized roadmap for what to do next.</p>
         <div class="qz-gate-form">
           <input type="text" id="qz-name" class="qz-input" placeholder="First name" />
           <input type="email" id="qz-email" class="qz-input" placeholder="Work email address" oninput="this.classList.remove('error')" />
@@ -2841,24 +2841,24 @@ const qzQuestions = [
   /* Dimension 1: Growth Thesis */
   {
     category: 'Growth Thesis',
-    text: 'When your leadership team talks about growth, do they all mean the same thing — more revenue, better margin, or new markets?',
+    text: 'When your leadership team talks about growth, do they all mean the same thing: more revenue, better margin, or new markets?',
     options: [
-      'Growth just means “more,” and each part of the business reads that differently',
-      'Different leaders mean different things, and it shows up as arguments over which projects get funded',
-      'We agree growth matters, but we\'ve never decided what we\'d trade for it — margin for volume, or the reverse',
-      'We\'ve named the one growth number that matters most, and decisions get judged against it',
-      'One growth number is written down, what we\'d trade for it is written down, and we revisit both every year'
+      'Growth just means “more,” and each part of the business reads that differently.',
+      'Different leaders mean different things, and it shows up as arguments over which projects get funded.',
+      'We agree growth matters, but we\'ve never decided whether we\'d trade margin for volume, or the reverse.',
+      'We\'ve defined our growth targets, and decisions get judged against them.',
+      'Our growth targets are written down, what we\'d trade for them is written down, and we revisit both every year.'
     ]
   },
   {
     category: 'Growth Thesis',
     text: 'Where did your current growth target come from?',
     options: [
-      'Last year\'s number plus a percentage — no one could show the math behind it',
-      'Negotiated between finance and the business units until it felt achievable',
-      'Benchmarked against competitors, but not against how much our own customers could actually buy',
-      'Built up from an estimate of how much demand is really out there for us',
-      'Built from customer research, broken into named sources, each with a confidence level'
+      'It\'s last year\'s number plus a percentage, and no one could show the math behind it.',
+      'It was negotiated between finance and the business units until it felt achievable.',
+      'It was benchmarked against competitors, but not against how much our own customers could buy.',
+      'It was built up from an estimate of how much demand is really out there for us.',
+      'It was built from customer research and broken into named sources, each with a confidence level.'
     ]
   },
   /* Dimension 2: Method Capability */
@@ -2866,22 +2866,22 @@ const qzQuestions = [
     category: 'Method Capability',
     text: 'Growth has flattened in one of your key product lines. What does your team do first?',
     options: [
-      'Go with what the senior people think — digging into the customer feels like a delay we can\'t afford',
-      'One or two people suggest talking to customers first, but the plan gets made without it',
-      'Some teams would go talk to customers, others would go straight to a fix — it depends who\'s leading',
-      'Talk to customers first, before anyone puts a solution on the table',
-      'Nobody would propose a fix before we\'d heard from customers — it\'s simply how we work'
+      'We go with what the senior people think, because customer research feels like a delay we can\'t afford.',
+      'One or two people suggest talking to customers first, but the plan gets made without it.',
+      'Some teams would talk to customers and others would go straight to a fix, depending on who\'s leading.',
+      'We talk to customers first, before anyone puts a solution on the table.',
+      'Nobody would propose a fix before we\'d heard from customers, because that\'s simply how we work.'
     ]
   },
   {
     category: 'Method Capability',
     text: 'When you need to know what customers actually want, what happens?',
     options: [
-      'We go on what we already believe — real customer research almost never happens',
-      'A few people run their own research, but it doesn\'t change what gets decided',
-      'Some teams research properly and others don\'t, and the habit hasn\'t spread',
-      'Research happens before the big growth calls, and it changes what we decide',
-      'Every significant growth decision starts with fresh evidence from customers'
+      'We go on what we already believe, and real customer research almost never happens.',
+      'A few people run their own research, but it doesn\'t change what gets decided.',
+      'Some teams research properly and others don\'t, and the habit hasn\'t spread.',
+      'Research happens before the big growth calls, and it changes what we decide.',
+      'Every significant growth decision starts with fresh evidence from customers.'
     ]
   },
   /* Dimension 3: Leadership Commitment */
@@ -2889,22 +2889,22 @@ const qzQuestions = [
     category: 'Leadership Commitment',
     text: 'Look at where money and people went this year. How much went to future growth rather than running today\'s business?',
     options: [
-      'Almost none — leaders treat growth work as a distraction from the core business',
-      'A few leaders say the right things, but the budget and the headcount didn\'t change',
-      'One part of the business funds it seriously, and the rest doesn\'t',
-      'Several parts of the business fund it, and leaders hold each other to it',
-      'Future growth has its own protected budget line that survives a bad quarter'
+      'Almost none did, because leaders treat growth work as a distraction from the core business.',
+      'A few leaders say the right things, but the budget and the headcount didn\'t change.',
+      'One part of the business funds growth well, but the rest don\'t.',
+      'Several parts of the business fund it, and the leaders are held accountable for delivering.',
+      'Future growth has its own protected budget line that survives a bad quarter.'
     ]
   },
   {
     category: 'Leadership Commitment',
     text: 'A growth initiative fails. What happens to the people who ran it?',
     options: [
-      'It follows them — everyone notices, and people stop volunteering',
-      'Nothing official, but it isn\'t discussed and nothing gets learned from it',
-      'In some teams it\'s treated as part of the process, in others it\'s quietly held against them',
-      'Leaders talk openly about what didn\'t work, and people keep putting their hands up',
-      'We expect some to fail — what we\'d question is a team that never tried anything that could'
+      'The failure follows them. Everyone notices, and people are hesitant to work on growth initiatives.',
+      'Nothing official happens, but it isn\'t discussed and nothing gets learned from it.',
+      'Some teams treat it as part of the process, while others quietly hold it against them.',
+      'Leaders talk openly about what didn\'t work out, and people continue to actively work on growth projects.',
+      'We expect some initiatives to fail. We\'d question any team that hasn\'t learned from failure.'
     ]
   },
   /* Dimension 4: Structural Alignment */
@@ -2912,45 +2912,45 @@ const qzQuestions = [
     category: 'Structural Alignment',
     text: 'Two parts of your business are both chasing growth. How much does each know about what the other is doing?',
     options: [
-      'Very little — teams work in silos and information doesn\'t travel',
-      'Each has its own effort running, with no real coordination between them',
-      'One or two business units do this well, but it hasn\'t spread to the others',
-      'Growth efforts are actively coordinated across several parts of the business',
-      'Growth goals are set together across the company, and the work is coordinated to match'
+      'They know very little, because teams work in silos and information doesn\'t travel.',
+      'Each has its own effort running, and there\'s no real coordination between them.',
+      'One or two business units do this well, but it hasn\'t spread to the others.',
+      'Growth efforts are actively coordinated across several parts of the business.',
+      'Growth goals are set together across the company, and the work is coordinated to match.'
     ]
   },
   {
     category: 'Structural Alignment',
-    text: 'A growth opportunity needs three departments to work together. How easily does that happen?',
+    text: 'Imagine a growth opportunity requires multiple departments to work together. How easily does that happen?',
     options: [
-      'It mostly doesn\'t — people stay in their lane and protect their own work',
-      'Small groups collaborate, but it rarely crosses departmental lines',
-      'It works well inside a single business unit, but not across the company',
-      'Teams from different functions regularly form around work that spans the business',
-      'It\'s the normal way we work, and the whole group owns the result together'
+      'It mostly doesn\'t happen, because people stay in their lane and protect their own work.',
+      'Small groups collaborate, but it rarely crosses departmental lines.',
+      'It works well inside a single business unit, but not across the company.',
+      'Teams from different functions regularly form around work that spans the business.',
+      'It\'s the normal way we work, and the whole group owns the result together.'
     ]
   },
   /* Dimension 5: Strategic Clarity */
   {
     category: 'Strategic Clarity',
-    text: 'Could someone three levels down explain how their work connects to the company\'s growth plan?',
+    text: 'Could someone many levels down from the leadership team explain how their work connects to the company\'s growth?',
     options: [
-      'No — priorities change quarter to quarter and there\'s no shared direction to point at',
-      'Leaders have strategies, but they don\'t reach the people doing the work',
-      'Inside their own business unit yes, across the company no',
-      'In most parts of the business yes — the strategy visibly drives the growth work',
-      'Yes, anywhere in the company — every team can trace its work to the same plan'
+      'No, because priorities change quarter to quarter and there\'s no shared direction to point at.',
+      'Leaders have strategies, but they don\'t reach the people doing the work.',
+      'They could inside their own business unit, but not across the company.',
+      'In most parts of the business they could, because the strategy visibly drives the growth work.',
+      'Anywhere in the company they could, because every team traces its work to the same plan.'
     ]
   },
   {
     category: 'Strategic Clarity',
     text: 'If each of your leaders wrote down where the company should grow next, how closely would the answers match?',
     options: [
-      'We\'ve never tested it — I suspect the answers would be very different',
-      'Similar language, but the specifics would come apart quickly',
-      'Leaders in the same business unit would agree; across the business, much less',
-      'Most would land in the same place, differing on emphasis rather than direction',
-      'They\'d match — we\'ve written it down, and we revisit it together'
+      'We\'ve never tested it, but I suspect the answers would be very different.',
+      'They\'d use similar language, but the specifics would come apart quickly.',
+      'Leaders in the same business unit would agree, but across the business they wouldn\'t.',
+      'Most would land in the same place, differing on emphasis rather than direction.',
+      'They\'d match, because we\'ve written it down and we revisit it together.'
     ]
   },
   /* Dimension 6: Growth Culture */
@@ -2958,22 +2958,22 @@ const qzQuestions = [
     category: 'Growth Culture',
     text: 'Someone mid-level spots a growth opportunity outside their own remit. What do they do?',
     options: [
-      'Keep it to themselves — raising it would be more risk than it\'s worth',
-      'Mention it to their own team, where it stops',
-      'Raise it with their manager, who may or may not carry it further',
-      'Take it to the people who own that area and expect a real hearing',
-      'Put it into a process built for exactly this, and expect an answer either way'
+      'They keep it to themselves, because raising it would be more risk than it\'s worth.',
+      'They mention it to their own team, and that\'s where the idea remains.',
+      'They raise it with their manager, who may or may not carry it further.',
+      'They take it to the people who own that area, where the idea is welcomed.',
+      'They put it into a process built for capturing growth opportunities, and they get an update on the outcome.'
     ]
   },
   {
     category: 'Growth Culture',
-    text: 'A new growth idea gets a real hearing. What happens over the next 90 days?',
+    text: 'A new growth opportunity is identified. What happens over the next 90 days?',
     options: [
-      'Nothing — it\'s dismissed, forgotten, or sent to a committee that never reports back',
-      'Someone looks at it, but it never gets money or people',
-      'In some teams it would get a small amount of funding to test',
-      'It goes through a clear process and gets resourced if it holds up',
-      'It\'s tested with real customers, then funded or killed on what we learn'
+      'Nothing happens. It\'s dismissed, forgotten, or sent to a committee that never reports back.',
+      'Someone looks at it, but it never gets money or people.',
+      'In some teams it would get a small amount of funding to test.',
+      'It goes through a clear process and gets resourced if it holds up.',
+      'It\'s tested with real customers, then funded or killed on what we learn.'
     ]
   }
 ];
@@ -2982,48 +2982,48 @@ const qzQuestions = [
 const qzPhaseResults = [
   {
     range: [12, 22],
-    name: 'Phase 1 of 5 — Reactive',
-    title: 'Growth Is Happening To You — Not By You',
-    summary: 'Your organization is at the starting point of the growth readiness journey. Right now, growth tends to be reactive — driven by market pressure, leadership urgency, or external events rather than a coherent internal capability. Teams are working in relative isolation, leadership is cautious about new approaches, and there\'s no shared language or process for moving growth initiatives forward with confidence. This isn\'t a failure — it\'s a starting point. And every organization that has built a real growth capability started exactly here. The path forward is more straightforward than it may feel right now.',
-    meaning: 'The highest-leverage move at this stage is building a foundation — a shared vocabulary, early skill development, and a first visible win that creates genuine belief that a different way of working is possible inside this organization.',
-    services: ['Growth Readiness Diagnostic — assessment + readout \u00b7 from $2,500', 'Purpose & Direction — half-day leadership session \u00b7 from $4,000', 'Growth Readiness Methods & Coaching — toolkit + coaching retainer \u00b7 from $1,200'],
+    name: 'Phase 1 of 5: Reactive',
+    title: 'Growth Is Happening To You, Not By You',
+    summary: 'Your organization is at the starting point of the growth readiness journey. Right now, growth tends to be reactive, driven by market pressure, leadership urgency, or external events rather than a coherent internal capability. Teams are working in relative isolation, leadership is cautious about new approaches, and there\'s no shared language or process for moving growth initiatives forward with confidence. This isn\'t a failure. It\'s a starting point. And every organization that has built a real growth capability started exactly here. The path forward is more straightforward than it may feel right now.',
+    meaning: 'The highest-leverage move at this stage is building a foundation: a shared vocabulary, early skill development, and a first visible win that creates genuine belief that a different way of working is possible inside this organization.',
+    services: ['Growth Readiness Diagnostic: assessment + readout \u00b7 from $2,500', 'Purpose & Direction: half-day leadership session \u00b7 from $4,000', 'Growth Readiness Methods & Coaching: toolkit + coaching retainer \u00b7 from $1,200'],
     cta: 'Reactive is a starting line, not a verdict. The Diagnostic turns this score into a specific, sequenced list of what to fix first.'
   },
   {
     range: [23, 31],
-    name: 'Phase 2 of 5 — Emerging',
+    name: 'Phase 2 of 5: Emerging',
     title: 'The Sparks Are There. The System Isn\'t Yet.',
-    summary: 'Your organization is in motion. A few leaders are genuinely engaged, some teams are experimenting with new approaches, and there\'s a growing sense that a different way of working could make a real difference. The challenge is that this energy is scattered — it lives in pockets rather than in the way the business actually operates. You\'re past the starting line. The opportunity now is to turn individual momentum into organizational movement.',
-    meaning: 'This stage calls for visible wins that demonstrate the value of a more intentional approach to growth — and for starting to build a broader coalition of leaders who believe in it and are willing to champion it publicly.',
-    services: ['Growth Readiness Diagnostic — assessment + readout \u00b7 from $2,500', 'Growth Clarity Sprint — one-day facilitated sprint \u00b7 from $8,000', 'Growth Readiness Methods & Coaching — toolkit + coaching retainer \u00b7 from $1,200'],
+    summary: 'Your organization is in motion. A few leaders are genuinely engaged, some teams are experimenting with new approaches, and there\'s a growing sense that a different way of working could make a real difference. The challenge is that this energy is scattered. It lives in pockets rather than in the way the business actually operates. You\'re past the starting line. The opportunity now is to turn individual momentum into organizational movement.',
+    meaning: 'This stage calls for visible wins that demonstrate the value of a more intentional approach to growth, and for starting to build a broader coalition of leaders who believe in it and are willing to champion it publicly.',
+    services: ['Growth Readiness Diagnostic: assessment + readout \u00b7 from $2,500', 'Growth Clarity Sprint: one-day facilitated sprint \u00b7 from $8,000', 'Growth Readiness Methods & Coaching: toolkit + coaching retainer \u00b7 from $1,200'],
     cta: 'Scattered momentum is a structural problem, not an effort problem. The Diagnostic identifies which structure is holding it in place.'
   },
   {
     range: [32, 40],
-    name: 'Phase 3 of 5 — Developing',
+    name: 'Phase 3 of 5: Developing',
     title: 'You Have Real Traction. Now You Need to Spread It.',
-    summary: 'Growth is genuinely happening in your organization — and it\'s working in places. One or two business units are leading, leadership in key areas is committed, and teams are producing real results with more intentional approaches. The challenge is unevenness. Large parts of the organization haven\'t caught up, strategy and culture aren\'t yet fully coordinated behind the effort, and the work still feels like it belongs to certain teams rather than to the company. This is the most common place mid-market organizations get stuck — and it\'s the most important inflection point to navigate well.',
-    meaning: 'The work now is about scaling what\'s working, building the cross-functional bridges that let growth move across the organization, and connecting your growth capability directly to your broader strategic direction — not just sitting alongside it.',
-    services: ['Growth Readiness Diagnostic — assessment + readout \u00b7 from $2,500', 'Growth Clarity Sprint — one-day facilitated sprint \u00b7 from $8,000', 'The Growth Operating System — multi-month engagement \u00b7 scoped to outcomes'],
-    cta: 'This is the most common place mid-market companies stall — and the hardest to diagnose from the inside. The Diagnostic locates the specific blocker.'
+    summary: 'Growth is genuinely happening in your organization, and it\'s working in places. One or two business units are leading, leadership in key areas is committed, and teams are producing real results with more intentional approaches. The challenge is unevenness. Large parts of the organization haven\'t caught up, strategy and culture aren\'t yet fully coordinated behind the effort, and the work still feels like it belongs to certain teams rather than to the company. This is the most common place mid-market organizations get stuck, and it\'s the most important inflection point to navigate well.',
+    meaning: 'The work now is about scaling what\'s working, building the cross-functional bridges that let growth move across the organization, and connecting your growth capability directly to your broader strategic direction, rather than letting it sit alongside.',
+    services: ['Growth Readiness Diagnostic: assessment + readout \u00b7 from $2,500', 'Growth Clarity Sprint: one-day facilitated sprint \u00b7 from $8,000', 'The Growth Operating System: multi-month engagement \u00b7 scoped to outcomes'],
+    cta: 'This is the most common place mid-market companies stall, and the hardest to diagnose from the inside. The Diagnostic locates the specific blocker.'
   },
   {
     range: [41, 49],
-    name: 'Phase 4 of 5 — Scaling',
+    name: 'Phase 4 of 5: Scaling',
     title: 'You\'re Ahead of Most. Here\'s What the Gap to the Top Looks Like.',
-    summary: 'Your organization has built something substantial. Growth is integrated across multiple business units, leaders actively champion it, cross-functional teams are collaborating well, and your strategic direction is driving the work in meaningful ways. You are clearly ahead of the majority of organizations at your stage. The distance between where you are and full enterprise-level growth readiness is real — but it\'s closeable. And closing it creates compounding competitive advantage that becomes increasingly difficult for others to replicate.',
-    meaning: 'The focus now is on full enterprise alignment — coordinating goals and resources across every part of the business, making deep customer understanding universal rather than departmental, and ensuring your growth culture is embedded at every level rather than concentrated at the top.',
-    services: ['Growth Readiness Diagnostic — assessment + readout \u00b7 from $2,500', 'The Growth Operating System — multi-month engagement \u00b7 scoped to outcomes', 'Growth Readiness Methods & Coaching — toolkit + coaching retainer \u00b7 from $1,200'],
-    cta: 'At this level the remaining gaps are specific rather than general. The Diagnostic names them — and what closing each one is worth.'
+    summary: 'Your organization has built something substantial. Growth is integrated across multiple business units, leaders actively champion it, cross-functional teams are collaborating well, and your strategic direction is driving the work in meaningful ways. You are clearly ahead of the majority of organizations at your stage. The distance between where you are and full enterprise-level growth readiness is real, but it\'s closeable. And closing it creates compounding competitive advantage that becomes increasingly difficult for others to replicate.',
+    meaning: 'The focus now is on full enterprise alignment: coordinating goals and resources across every part of the business, making deep customer understanding universal rather than departmental, and ensuring your growth culture is embedded at every level rather than concentrated at the top.',
+    services: ['Growth Readiness Diagnostic: assessment + readout \u00b7 from $2,500', 'The Growth Operating System: multi-month engagement \u00b7 scoped to outcomes', 'Growth Readiness Methods & Coaching: toolkit + coaching retainer \u00b7 from $1,200'],
+    cta: 'At this level the remaining gaps are specific rather than general. The Diagnostic names them, and what closing each one is worth.'
   },
   {
     range: [50, 60],
-    name: 'Phase 5 of 5 — Compounding',
+    name: 'Phase 5 of 5: Compounding',
     title: 'You\'ve Built What Most Companies Are Still Trying to Start.',
-    summary: 'Your organization has achieved something genuinely rare. Growth is embedded in your culture, your strategy, and your day-to-day operations — not as a project or an initiative, but as a capability. Teams at every level are aligned around where you\'re headed. Leadership drives growth from the top and creates the conditions for it from within. Customers are genuinely at the center of how you make decisions. At this stage, growth compounds. Each initiative builds capability for the next. The organization learns faster than the competition. And the gap between you and the organizations behind you widens over time.',
-    meaning: 'The work now is staying ahead of your own success. The greatest risk at this stage isn\'t disruption from outside — it\'s the gradual drift toward complacency that happens when things are working well.',
-    services: ['Growth Readiness Diagnostic — annual re-baseline \u00b7 from $2,500', 'The Growth Operating System — multi-month engagement \u00b7 scoped to outcomes', 'Growth Readiness Methods & Coaching — toolkit + coaching retainer \u00b7 from $1,200'],
-    cta: 'Readiness is perishable — companies are least ready right after their best years. An annual re-baseline is how you catch the drift early.'
+    summary: 'Your organization has achieved something genuinely rare. Growth is embedded in your culture, your strategy, and your day-to-day operations, not as a project or an initiative but as a capability. Teams at every level are aligned around where you\'re headed. Leadership drives growth from the top and creates the conditions for it from within. Customers are genuinely at the center of how you make decisions. At this stage, growth compounds. Each initiative builds capability for the next. The organization learns faster than the competition. And the gap between you and the organizations behind you widens over time.',
+    meaning: 'The work now is staying ahead of your own success. The greatest risk at this stage isn\'t disruption from outside. It\'s the gradual drift toward complacency that happens when things are working well.',
+    services: ['Growth Readiness Diagnostic: annual re-baseline \u00b7 from $2,500', 'The Growth Operating System: multi-month engagement \u00b7 scoped to outcomes', 'Growth Readiness Methods & Coaching: toolkit + coaching retainer \u00b7 from $1,200'],
+    cta: 'Readiness is perishable. Companies are least ready right after their best years. An annual re-baseline is how you catch the drift early.'
   }
 ];
 
