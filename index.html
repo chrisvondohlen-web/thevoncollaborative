@@ -1682,9 +1682,10 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
         <h2 class="qz-gate-title">Your results are ready.</h2>
         <p class="qz-sub">Enter your details to see where your organization lands on the Growth Readiness Curve, and get your personalized roadmap for what to do next.</p>
         <div class="qz-gate-form">
-          <input type="text" id="qz-name" class="qz-input" placeholder="First name" />
+          <input type="text" id="qz-name" class="qz-input" placeholder="First name" maxlength="40" />
           <input type="email" id="qz-email" class="qz-input" placeholder="Work email address" oninput="this.classList.remove('error')" />
         </div>
+        <p class="qz-sub" id="qz-gate-note" hidden>We'll also email you a copy of your results.</p>
         <button class="btn-primary" onclick="qzSubmitGate()" style="width:100%;padding:0.875rem">Show My Results &rarr;</button>
         <p class="qz-privacy">We respect your inbox. No spam, ever.</p>
       </div>
@@ -1694,6 +1695,7 @@ textarea.qz-input { min-height: 96px; resize: vertical; line-height: 1.6; }
         <p class="qz-brand">The Von Collaborative</p>
         <p class="qz-res-phase" id="qz-res-phase"></p>
         <h2 class="qz-result-title" id="qz-res-title"></h2>
+        <p class="qz-meta" id="qz-email-note" role="status" hidden></p>
         <p class="qz-res-summary" id="qz-res-summary"></p>
         <p class="qz-res-label">What this means for you</p>
         <p class="qz-res-meaning" id="qz-res-meaning"></p>
@@ -2836,6 +2838,14 @@ const QZ_FORMSPREE = 'https://formspree.io/f/xykvqqvq';
 /* Booking link — same destination as the QR code on the printed assessment */
 const QZ_CALENDAR = 'https://calendly.com/thevoncollab';
 
+/* Emails takers a copy of their results via EmailJS. Stays off until all three are filled in.
+   All three are safe to publish; never put the EmailJS Private Key here. */
+const QZ_EMAILJS_SERVICE  = '';
+const QZ_EMAILJS_TEMPLATE = '';
+const QZ_EMAILJS_KEY      = '';
+const qzEmailOn = () => Boolean(QZ_EMAILJS_SERVICE && QZ_EMAILJS_TEMPLATE && QZ_EMAILJS_KEY);
+let qzSending = false;
+
 /* ── QUESTIONS ── */
 const qzQuestions = [
   /* Dimension 1: Growth Thesis */
@@ -3053,6 +3063,7 @@ let qzAnswers = new Array(12).fill(null);
 
 /* ── FUNCTIONS ── */
 function qzStart() {
+  document.getElementById('qz-gate-note').hidden = !qzEmailOn();
   qzShuffle();
   document.getElementById('qz-intro').style.display = 'none';
   document.getElementById('qz-quiz').style.display = 'block';
@@ -3111,6 +3122,8 @@ async function qzSubmitGate() {
     emailEl.focus();
     return;
   }
+  if (qzSending) return;   /* a double click must not send two emails */
+  qzSending = true;
   const name  = document.getElementById('qz-name').value.trim();
   const email = val;
   const scores = qzAnswers.map(a => a + 1);
@@ -3128,6 +3141,36 @@ async function qzSubmitGate() {
   } catch(e) {}
   document.getElementById('qz-gate').style.display = 'none';
   qzShowResults();
+  qzSending = false;
+  qzEmailResults(name, email, result, scores, total);
+}
+
+async function qzEmailResults(name, email, result, scores, total) {
+  if (!qzEmailOn()) return;
+  const note = document.getElementById('qz-email-note');
+  note.hidden = false;
+  note.textContent = 'Emailing a copy to ' + email + '...';
+  const params = {
+    to_email: email,
+    greeting: name ? `Hi ${name},` : 'Hi,',
+    phase: result.name, title: result.title, total: total + ' / 60',
+    summary: result.summary, meaning: result.meaning, cta: result.cta,
+    booking_link: QZ_CALENDAR
+  };
+  result.services.forEach((s, i) => params['service_' + (i + 1)] = s);
+  qzDimLabels.forEach((_, i) => params['score_' + (i + 1)] = ((scores[i * 2] + scores[i * 2 + 1]) / 2).toFixed(1));
+  let sent = false;
+  try {
+    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ service_id: QZ_EMAILJS_SERVICE, template_id: QZ_EMAILJS_TEMPLATE, user_id: QZ_EMAILJS_KEY, template_params: params })
+    });
+    sent = res.ok;
+  } catch(e) {}
+  note.textContent = sent
+    ? 'We emailed a copy to ' + email + '.'
+    : "We couldn't email your copy. Please screenshot this page, or write to info@thevoncollaborative.com.";
 }
 
 function qzShowResults() {
@@ -3162,6 +3205,7 @@ function qzRestart() {
   qzCurrent = 0;
   qzAnswers = new Array(12).fill(null);
   qzShuffle();
+  document.getElementById('qz-email-note').hidden = true;
   document.getElementById('qz-result').style.display = 'none';
   document.getElementById('qz-intro').style.display  = 'block';
 }
